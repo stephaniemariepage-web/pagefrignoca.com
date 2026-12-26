@@ -18,6 +18,8 @@ CRM Data Health Scorecard, a generalized, public version of her Core Account Pro
   system-wide install.
 - Dev server: `npm run dev`, then open http://localhost:4321
 - Production build: `npm run build`
+- Social share images: `npm run og` (needs Google Chrome). Run it after adding a case
+  study or changing its title, type, or overview pull line. Output is `public/og/`.
 
 ## Repo structure
 
@@ -42,6 +44,10 @@ CRM Data Health Scorecard, a generalized, public version of her Core Account Pro
 - Never invent dates, headcounts, revenue figures, titles, reporting lines, or
   quantified outcomes. Cockroach Labs and Lansweeper are separate companies; never
   imply continuity.
+- Total account count is always written "~100K" (for example, "~100K accounts"). No
+  extra qualifiers ("about", "roughly", "approximately"). Never "100K+" or "over 100K";
+  the real number is slightly under. Never "99,000" or "99K" in public copy. This rule
+  covers total accounts only, not calculations, chart data, or other counts.
 
 ## Design direction
 
