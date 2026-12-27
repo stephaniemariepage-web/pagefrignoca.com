@@ -10,6 +10,10 @@ type: Framework
 featured: false
 order: 2
 
+social:
+  tagline: A field-level evaluation framework for measuring vendor accuracy and informing enrichment strategy.
+  imageVersion: 2
+
 hero:
   eyebrow: Case study
   intro: >-

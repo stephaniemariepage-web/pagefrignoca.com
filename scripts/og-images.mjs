@@ -1,6 +1,8 @@
 // Renders 1200x627 social share images into public/og/ with headless Chrome.
 // One per published case study, plus default.png for every other page.
-// Usage: npm run og   (set CHROME_PATH if Chrome is not in /Applications)
+// Usage: npm run og                 all images
+//        npm run og -- <slug> ...   only those case studies
+// (set CHROME_PATH if Chrome is not in /Applications)
 import { execFile } from 'node:child_process';
 import { mkdir, mkdtemp, readdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -53,11 +55,16 @@ for (const file of (await readdir(WORK)).filter((f) => f.endsWith('.md')).sort()
   if (d.draft) continue;
   cards.push({
     slug: file.replace(/\.md$/, ''),
+    version: d.social?.imageVersion,
     eyebrow: `${d.hero.eyebrow ?? 'Case study'} · ${d.type}`,
     title: d.title,
-    line: d.overview?.pullLine,
+    line: d.social?.tagline ?? d.overview?.pullLine,
   });
 }
+
+const only = process.argv.slice(2);
+const unknown = only.filter((s) => !cards.some((c) => c.slug === s));
+if (unknown.length) throw new Error(`No published card for: ${unknown.join(', ')}`);
 
 await mkdir(OUT, { recursive: true });
 const tmp = await mkdtemp(join(tmpdir(), 'og-'));
@@ -80,12 +87,13 @@ async function render(card) {
     );
   });
   await stat(shot); // throws if Chrome produced nothing
-  await writeFile(join(OUT, `${card.slug}.png`), await readFile(shot));
-  console.log(`${OUT}/${card.slug}.png`);
+  const name = `${card.slug}${card.version ? `-v${card.version}` : ''}.png`;
+  await writeFile(join(OUT, name), await readFile(shot));
+  console.log(`${OUT}/${name}`);
 }
 
 try {
-  const queue = [...cards];
+  const queue = cards.filter((c) => !only.length || only.includes(c.slug));
   await Promise.all(
     Array.from({ length: 3 }, async () => {
       while (queue.length) await render(queue.shift());

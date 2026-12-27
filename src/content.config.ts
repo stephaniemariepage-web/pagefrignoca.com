@@ -10,6 +10,15 @@ const workEntry = z.object({
   order: z.number().default(99),
   draft: z.boolean().default(false),
 
+  // Overrides for social previews only. Bump imageVersion whenever the share
+  // image changes, so crawlers fetch a new filename instead of a cached copy.
+  social: z
+    .object({
+      tagline: z.string().optional(),
+      imageVersion: z.number().int().min(2).optional(),
+    })
+    .optional(),
+
   hero: z.object({
     eyebrow: z.string().default('Case study'),
     intro: z.string(),

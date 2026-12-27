@@ -16,13 +16,15 @@ const { entry } = Astro.props;
 const d = entry.data;
 
 // Share images come from `npm run og`. Without one, Base uses the general image.
-const ogPath = `/og/${entry.id}.png`;
+const ogVersion = d.social?.imageVersion ? `-v${d.social.imageVersion}` : '';
+const ogPath = `/og/${entry.id}${ogVersion}.png`;
 const hasOg = existsSync(join(process.cwd(), 'public', ogPath));
 ---
 
 <Base
   title={`${d.title} | Stephanie Frignoca`}
   description={d.summary}
+  socialDescription={d.social?.tagline}
   ogType="article"
   image={hasOg ? ogPath : undefined}
   imageAlt={hasOg ? `${d.hero.eyebrow}: ${d.title}, by Stephanie Frignoca` : undefined}
