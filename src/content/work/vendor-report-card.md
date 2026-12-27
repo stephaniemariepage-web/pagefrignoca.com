@@ -40,7 +40,7 @@ overview:
       this vendor wins for this field; that vendor wins for that one. From
       that grid came a Best Source by Field hierarchy: Platinum, Gold,
       Silver, and Bronze tiers, assigned per field, not per vendor.
-  pullLine: A field-level benchmark replaces "we use this vendor" with "we use this vendor for this field."
+  pullLine: A field-level evaluation framework for measuring vendor accuracy and informing enrichment strategy.
 
 problem:
   headline: What "vendor preference" was hiding.
