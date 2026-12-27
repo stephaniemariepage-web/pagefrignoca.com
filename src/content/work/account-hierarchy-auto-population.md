@@ -9,6 +9,9 @@ type: AI-assisted automation
 featured: false
 order: 3
 
+social:
+  imageVersion: 2
+
 hero:
   eyebrow: Case study
   intro: >-
@@ -37,7 +40,7 @@ overview:
       record from a group of duplicates and reporting bends in a way that
       takes weeks to unwind. The build needed to be careful before it was
       fast.
-  pullLine: Automation against living data should be safe by default, not fast by default.
+  pullLine: It ran on live Salesforce data and didn't break a thing.
 
 problem:
   headline: Five constraints, before line one of code.
